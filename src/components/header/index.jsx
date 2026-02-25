@@ -11,23 +11,26 @@ const Header = forwardRef(function HeaderComponent(props, ref) {
   const [isActive, setIsActive] = useState(false);
   const pathname = usePathname();
 
-  // Close menu when path changes
   useEffect(() => {
     if (isActive) setIsActive(false);
   }, [pathname]);
 
   return (
     <>
-      <div className={styles.header}>
-        <Magnetic>
-          <div
-            className={`${styles.burger} ${isActive ? styles.burgerActive : ''}`}
-            onClick={() => setIsActive(!isActive)}
-          >
-            <div ref={ref} className={styles.bounds}></div>
-          </div>
-        </Magnetic>
-      </div>
+      <header className={styles.header}>
+        <div className={styles.text}>PORTFOLIO</div>
+
+        <div className={styles.menu}>
+          <Magnetic>
+            <div
+              className={`${styles.burger} ${isActive ? styles.burgerActive : ''}`}
+              onClick={() => setIsActive(!isActive)}
+            >
+              <div ref={ref} className={styles.bounds}></div>
+            </div>
+          </Magnetic>
+        </div>
+      </header>
 
       <AnimatePresence mode="wait">
         {isActive && <Nav />}
